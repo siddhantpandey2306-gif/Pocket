@@ -55,9 +55,6 @@ public struct RootTabView: View {
                     onOpenTrueSpend: {
                         homeNavigationPath.append(.trueSpend)
                     },
-                    onOpenGroups: {
-                        selectedTab = .groups
-                    },
                     onOpenActivity: {
                         selectedTab = .expenses
                     },
@@ -66,6 +63,9 @@ public struct RootTabView: View {
                     },
                     onCreateBudget: {
                         isPresentingCreateBudgetFromHome = true
+                    },
+                    onOpenGroups: {
+                        selectedTab = .groups
                     },
                     onOpenInsights: {
                         homeNavigationPath.append(.insights)
