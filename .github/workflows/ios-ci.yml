@@ -1,0 +1,100 @@
+name: Pocket iOS CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Generate, Build & Test (iOS Simulator)
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Display macOS and Xcode environment
+        run: |
+          sw_vers
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: |
+          brew update
+          brew install xcodegen
+          xcodegen --version
+
+      - name: Generate Pocket.xcodeproj from project.yml
+        run: |
+          xcodegen generate --spec project.yml
+          test -d Pocket.xcodeproj
+
+      - name: Inspect available schemes and targets
+        run: |
+          xcodebuild -list -project Pocket.xcodeproj
+
+      - name: Select available iPhone Simulator
+        id: select-sim
+        shell: bash
+        run: |
+          set -euo pipefail
+          SIM_ID="$(python3 -c '
+          import json, subprocess
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          candidates = []
+          for runtime, devices in data.get("devices", {}).items():
+              if "iOS" not in runtime:
+                  continue
+              for dev in devices:
+                  if dev.get("isAvailable") and "iPhone" in dev.get("name", ""):
+                      candidates.append((runtime, dev["name"], dev["udid"], dev.get("state")))
+          if not candidates:
+              raise SystemExit("No available iPhone Simulator runtime found.")
+          candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
+          print(candidates[0][2])
+          ')"
+          echo "simulator_id=${SIM_ID}" >> "$GITHUB_OUTPUT"
+          echo "Using iPhone Simulator UDID: ${SIM_ID}"
+
+      - name: Build Pocket app for iOS Simulator (unsigned CI)
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project Pocket.xcodeproj \
+            -scheme Pocket \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=${{ steps.select-sim.outputs.simulator_id }}" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Run PocketTests XCTest suite on iOS Simulator
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          rm -rf build/PocketTests.xcresult
+          xcodebuild test \
+            -project Pocket.xcodeproj \
+            -scheme Pocket \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=${{ steps.select-sim.outputs.simulator_id }}" \
+            -only-testing:PocketTests \
+            -resultBundlePath build/PocketTests.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Upload XCTest result bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-tests-xcresult
+          path: build/PocketTests.xcresult
+          if-no-files-found: ignore
+          retention-days: 14
