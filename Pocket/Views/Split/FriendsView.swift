@@ -588,8 +588,8 @@ public struct AddEditFriendView: View {
 
 public struct FriendDetailView: View {
     private enum PendingSettlementAction: Identifiable {
-        case confirm(SettlementDetailItem)
-        case cancel(SettlementDetailItem)
+        case confirm(GroupSettlementRowItem)
+        case cancel(GroupSettlementRowItem)
 
         var id: UUID {
             switch self {
@@ -909,7 +909,7 @@ public struct FriendDetailView: View {
         }
     }
 
-    private func settlementMetadataBlock(_ settlement: SettlementDetailItem) -> some View {
+    private func settlementMetadataBlock(_ settlement: GroupSettlementRowItem) -> some View {
         VStack(alignment: .leading, spacing: PocketSpacing.xxs) {
             Text(settlement.direction.displayName)
                 .pocketText(.bodyEmphasized, color: PocketColors.textPrimary)
@@ -926,7 +926,7 @@ public struct FriendDetailView: View {
         }
     }
 
-    private func settlementAmountBlock(_ settlement: SettlementDetailItem, alignment: HorizontalAlignment) -> some View {
+    private func settlementAmountBlock(_ settlement: GroupSettlementRowItem, alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: PocketSpacing.xxs) {
             Text(CurrencyFormatter.format(settlement.amountPaise))
                 .pocketText(.rowAmount, color: PocketColors.textPrimary)
@@ -934,7 +934,7 @@ public struct FriendDetailView: View {
         }
     }
 
-    private func confirmSettlementButton(_ settlement: SettlementDetailItem) -> some View {
+    private func confirmSettlementButton(_ settlement: GroupSettlementRowItem) -> some View {
         PocketButton(
             "Confirm Settled",
             systemImage: PocketIcons.Status.settled,
@@ -945,7 +945,7 @@ public struct FriendDetailView: View {
         }
     }
 
-    private func cancelSettlementButton(_ settlement: SettlementDetailItem) -> some View {
+    private func cancelSettlementButton(_ settlement: GroupSettlementRowItem) -> some View {
         PocketButton(
             "Cancel",
             systemImage: PocketIcons.Action.close,
