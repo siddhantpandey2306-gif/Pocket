@@ -1,0 +1,45 @@
+# macOS Finder metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode DerivedData & build products
+DerivedData/
+build/
+*.pbxindex/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+ModuleCache.noindex/
+Build/
+
+# Xcode user-specific workspace data (keep shared project.pbxproj & schemes)
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+Timeline/
+
+# Swift Package Manager & temporary artifacts
+.build/
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+
+# Temporary & editor files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Local secrets & environment files
+.env
+.env.*
+*.local
+*.p12
+*.cer
+*.mobileprovision
+*.keychain
+secrets.json
