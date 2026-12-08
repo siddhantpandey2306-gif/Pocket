@@ -64,7 +64,7 @@ public struct FriendsView: View {
             viewModel.refresh(using: modelContext)
         }
         .sheet(isPresented: $isPresentingAddFriend) {
-            AddEditFriendView(mode: .create) {
+            AddEditFriendView(mode: .create) { _ in
                 viewModel.refresh(using: modelContext)
                 onChanged?()
             }
@@ -569,7 +569,8 @@ public struct AddEditFriendView: View {
                     avatarTint: selectedTint,
                     in: modelContext
                 )
-                let descriptor = FetchDescriptor<Friend>(predicate: #Predicate { $0.id == friend.id })
+                let targetID = friend.id
+                let descriptor = FetchDescriptor<Friend>(predicate: #Predicate { $0.id == targetID })
                 if let updated = try modelContext.fetch(descriptor).first {
                     dirtyState.markSaved()
                     onSaved?(updated)
