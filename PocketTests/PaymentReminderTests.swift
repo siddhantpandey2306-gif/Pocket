@@ -298,7 +298,8 @@ final class PaymentReminderTests: XCTestCase {
             in: context
         )
 
-        let detail = try XCTUnwrap(await viewModel.loadDetail(id: reminder.id, from: context, asOf: refDate))
+        let loadedDetail = try await viewModel.loadDetail(id: reminder.id, from: context, asOf: refDate)
+        let detail = try XCTUnwrap(loadedDetail)
         XCTAssertEqual(detail.title, "Wifi & Power Bill")
         XCTAssertEqual(detail.amountPaise, 65_000)
         XCTAssertEqual(detail.note, "Updated amount")
