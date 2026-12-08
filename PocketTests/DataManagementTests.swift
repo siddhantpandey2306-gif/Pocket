@@ -99,7 +99,7 @@ final class DataManagementTests: XCTestCase {
         preferences.weekStart = .sunday
 
         // Seed all 7 SwiftData entities
-        let friend = Friend(name: "Rohan", handleNote: "rohan@upi", avatarTint: .orange)
+        let friend = Friend(name: "Rohan", handleNote: "rohan@upi", avatarTint: .amber)
         let group = FriendGroup(name: "Weekend Roommates", symbolName: PocketIcons.Navigation.groups)
         group.members = [friend]
 

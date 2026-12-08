@@ -87,8 +87,13 @@ public struct PocketCSVFileDocument: FileDocument, Sendable {
         self.content = text
     }
 
-    public func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+    /// Produces a regular-file `FileWrapper` containing the UTF-8 encoded CSV payload.
+    public func encodedFileWrapper() -> FileWrapper {
         FileWrapper(regularFileWithContents: Data(content.utf8))
+    }
+
+    public func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        encodedFileWrapper()
     }
 }
 

@@ -39,7 +39,7 @@ final class CSVExportTests: XCTestCase {
         let container = try PocketModelContainer.makeInMemory()
         let context = ModelContext(container)
 
-        let friend = Friend(name: "Aarav", handleNote: "aarav@upi", avatarTint: .blue)
+        let friend = Friend(name: "Aarav", handleNote: "aarav@upi", avatarTint: .forest)
         let group = FriendGroup(name: "Goa Trip, 2026", symbolName: PocketIcons.Navigation.groups)
         group.members = [friend]
 
@@ -140,7 +140,7 @@ final class CSVExportTests: XCTestCase {
         let container = try PocketModelContainer.makeInMemory()
         let context = ModelContext(container)
 
-        let friend = Friend(name: "Meera", handleNote: "meera@okicici", avatarTint: .purple)
+        let friend = Friend(name: "Meera", handleNote: "meera@okicici", avatarTint: .sage)
         let group = FriendGroup(name: "Flatmates", symbolName: PocketIcons.Navigation.groups)
         group.members = [friend]
 
@@ -205,7 +205,7 @@ final class CSVExportTests: XCTestCase {
 
         // Verify FileDocument encoding roundtrip produces identical UTF-8 output
         let document = PocketCSVFileDocument(content: remindersCSV.csvContent)
-        let wrapper = try document.fileWrapper(configuration: .init(existingFile: nil))
+        let wrapper = document.encodedFileWrapper()
         let decoded = wrapper.regularFileContents.flatMap { String(data: $0, encoding: .utf8) }
         XCTAssertEqual(decoded, remindersCSV.csvContent)
     }
@@ -223,7 +223,7 @@ final class CSVExportTests: XCTestCase {
         let istMidnight = istCalendar.date(from: DateComponents(year: 2026, month: 5, day: 12, hour: 0, minute: 0))!
         let istNightTimestamp = istCalendar.date(from: DateComponents(year: 2026, month: 5, day: 12, hour: 23, minute: 15))!
 
-        let friend = Friend(name: "Kabir", avatarTint: .teal)
+        let friend = Friend(name: "Kabir", avatarTint: .stone)
         let expense = Expense(
             title: "Late Night Metro",
             amountPaise: 5_000,
