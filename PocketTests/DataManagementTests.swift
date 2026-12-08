@@ -164,6 +164,11 @@ final class DataManagementTests: XCTestCase {
             spentPaise: 130_000,
             remainingPaise: 20_000,
             percentageUsedBasisPoints: 8_667,
+            averageDailySpendingPaise: 8_666,
+            recommendedDailyAllowancePaise: 1_176,
+            daysElapsed: 15,
+            daysRemaining: 17,
+            totalDays: 31,
             status: .approaching
         )
         _ = await budgetService.evaluateAndNotifyIfNeeded(summaries: [summary], asOf: makeDate(year: 2026, month: 5, day: 15))

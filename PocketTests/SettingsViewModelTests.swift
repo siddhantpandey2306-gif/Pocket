@@ -391,6 +391,11 @@ final class SettingsViewModelTests: XCTestCase {
             spentPaise: 85_000,
             remainingPaise: 15_000,
             percentageUsedBasisPoints: 8_500,
+            averageDailySpendingPaise: 5_666,
+            recommendedDailyAllowancePaise: 882,
+            daysElapsed: 15,
+            daysRemaining: 17,
+            totalDays: 31,
             status: .approaching
         )
 
